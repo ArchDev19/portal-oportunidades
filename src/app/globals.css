@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --color-cielo: #d6e8f2;
+  --color-cielo-hondo: #b9d5e4;
+  --color-papel: #fff;
+  --color-tinta: #1c1f3a;
+  --color-gris: #4d5370;
+  --color-linea: #c9d8e2;
+  --color-rojo: #b91c36;
+  --color-rojo-hondo: #8f1228;
+  --color-azul: #27509b;
+  --color-verde: #1d6b52;
+  --color-mostaza: #84560a;
+}
+@layer base {
+  html { background: var(--color-cielo); color: var(--color-tinta); }
+  button, summary, select, label:has(input[type=checkbox], input[type=radio]) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-tinta); outline-offset: 3px; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+@layer components {
+  .boton { @apply inline-flex min-h-11 items-center justify-center rounded-full bg-rojo px-6 text-lg font-semibold text-white hover:bg-rojo-hondo disabled:opacity-60; }
+  .boton-claro { @apply inline-flex min-h-11 items-center justify-center rounded-full border-2 border-tinta px-5 font-semibold hover:bg-tinta hover:text-white; }
+  .enlace { @apply font-semibold text-azul underline underline-offset-3 hover:text-tinta; }
+  .campo { @apply min-h-11 w-full rounded-md border-2 border-[#6d7594] bg-white px-3 py-2 placeholder:text-gris aria-invalid:border-rojo; }
+  .marca { @apply size-5 shrink-0 accent-rojo; }
+  /* Estampilla: un rectángulo macizo más una rejilla de agujeros cuyos centros caen justo en el borde. Ancho y alto múltiplos de 12 px. */
+  .estampilla {
+    width: 84px; height: 96px; padding: 10px; color: #fff; background: var(--tono);
+    mask: linear-gradient(#000 0 0) 50% / calc(100% - 12px) calc(100% - 12px) no-repeat, radial-gradient(circle 3.6px, #0000 94%, #000) -6px -6px / 12px 12px;
+  }
+  /* Borde de correo aéreo. */
+  .sobre { padding: 10px; background: repeating-linear-gradient(-45deg, var(--color-rojo) 0 16px, #fff 16px 30px, var(--color-azul) 30px 46px, #fff 46px 60px); }
+}
+/* En pantallas anchas los filtros están siempre a la vista. Si el navegador no lo permite, queda el botón para abrirlos. */
+@media (width >= 64rem) { @supports selector(::details-content) { .filtros::details-content { content-visibility: visible; display: block; } .filtros > summary { display: none; } } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
